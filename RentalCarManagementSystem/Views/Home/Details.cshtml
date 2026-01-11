@@ -1,0 +1,28 @@
+﻿@model RentalcarManagementSystem.Models.Car
+
+@{
+    ViewData["Title"] = "Car Details";
+}
+
+<div class="container py-5">
+    <h2>Car Details</h2>
+    <div class="card mb-4 shadow-sm">
+        <img src="/Car/@Model.ImageFileName" class="card-img-top" alt="@Model.Name" style="max-height: 300px; object-fit: cover;" />
+        <div class="card-body">
+            <h3 class="card-title">@Model.Name</h3>
+            <p class="card-text"><strong>Brand:</strong> @Model.Brand</p>
+            <p class="card-text"><strong>Category:</strong> @Model.Category</p>
+            <p class="card-text"><strong>Price:</strong> $@Model.Price</p>
+            <p class="card-text"><strong>Created:</strong> @Model.CreatedAt.ToShortDateString()</p>
+            <p class="card-text"><strong>Description:</strong> @Model.Description</p>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Back</a>
+            
+
+            
+
+           
+        </div>
+    </div>
+</div>
+
+

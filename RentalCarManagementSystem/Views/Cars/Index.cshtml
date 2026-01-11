@@ -1,0 +1,81 @@
+﻿@model IEnumerable<RentalcarManagementSystem.Models.Car>
+
+
+@{
+    string search = (string)ViewData["Search"]!;
+    string currentSort = Context.Request.Query["sortOrder"];
+    string searchQuery = Context.Request.Query["search"];
+}
+
+<h2 class="text-center mb-5">List of Cars</h2>
+
+<div class="row mb-5">
+    <div class="col">
+        <a class="btn btn-primary" asp-controller="Cars" asp-action="Create">New Car</a>
+    </div>
+    <div class="col">
+        <form class="d-flex">
+            <input class="form-control me-2" type="search" name="search" value="@search" placeholder="Search by name or brand" aria-label="Search" />
+            <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+    </div>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>
+                <a asp-action="Index"
+                   asp-route-sortOrder="@(currentSort == "" ? "name_desc" : "")"
+                   asp-route-search="@search">
+                    Name
+                    @(currentSort == "" ? "↑" :
+                        currentSort == "name_desc" ? "↓" : "↑↓")
+                </a>
+            </th>
+            <th>
+                <a asp-action="Index"
+                   asp-route-sortOrder="@(currentSort == "Brand" ? "brand_desc" : "Brand")"
+                   asp-route-search="@search">
+                    Brand
+                    @(currentSort == "Brand" ? "↑" :
+                        currentSort == "brand_desc" ? "↓" : "↑↓")
+                </a>
+            </th>
+            <th>Category</th>
+            <th>
+                <a asp-action="Index"
+                   asp-route-sortOrder="@(currentSort == "Price" ? "price_desc" : "Price")"
+                   asp-route-search="@search">
+                    Price
+                    @(currentSort == "Price" ? "↑" :
+                        currentSort == "price_desc" ? "↓" : "↑↓")
+                </a>
+            </th>
+            <th>Image</th>
+            <th>CreatedAt</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var car in Model)
+        {
+            <tr>
+                <td>@car.Id</td>
+                <td>@car.Name</td>
+                <td>@car.Brand</td>
+                <td>@car.Category</td>
+                <td>@(car.Price)$</td>
+                <td><img src="/Car/@car.ImageFileName" width="100" /></td>
+                <td>@car.CreatedAt.ToString("MM/dd/yyyy")</td>
+                <td style="white-space: nowrap">
+                    <a class="btn btn-primary btn-sm" asp-controller="Cars" asp-action="Edit" asp-route-id="@car.Id">Edit</a>
+                    <a class="btn btn-danger btn-sm" asp-controller="Cars" asp-action="Delete" asp-route-id="@car.Id" onclick="return confirm('Are you sure?')">Delete</a>
+
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

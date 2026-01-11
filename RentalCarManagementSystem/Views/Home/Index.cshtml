@@ -1,0 +1,59 @@
+﻿@using RentalcarManagementSystem.Models
+@model List<Car>
+
+@{
+    ViewData["Title"] = "Home Page";
+    ViewData["HomePage"] = true;
+}
+
+<!-- Hero Section -->
+<section class="text-center">
+    <div style="background-color: #08618d;">
+        <div class="container text-white py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-md-6 text-md-start text-center">
+                    <h1 class="mb-4 display-4 fw-bold">Rent a Car</h1>
+                    <p class="lead">
+                        Find the perfect car for any journey — quick, simple, and affordable.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="/Image/hero section.png" class="img-fluid" alt="Car rental promotion" style="max-height: 350px;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="bg-light">
+    <div class="container py-4">
+        <h2 class="pb-4 text-center">Newest Cars</h2>
+
+        <div class="row mb-5 g-3">
+            @foreach (var Car in Model)
+            {
+                <div class="col-lg-3 col-md-6">
+                    <div class="rounded border shadow p-3 text-center h-100">
+                        <img src="/Car/@Car.ImageFileName" class="img-fluid" alt="..." />
+                             
+                        <hr />
+                        <h5 class="py-2">@Car.Name</h5>
+                        <p>
+                            Brand: @Car.Brand, Category: @Car.Category, Description: @Car.Description
+                        </p>
+                        <h4 class="mb-3">@(Car.Price)$</h4>
+
+
+                        <a class="btn btn-primary btn-sm" asp-controller="Home" asp-action="Details" asp-route-id="@Car.Id">
+                            Details
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+
